@@ -30,7 +30,7 @@ gem "solid_cable"
 
 # User authentication and management
 # Use a valid version constraint format for Devise
-gem "devise", "~> 4.9", ">= 4.9.3"
+gem "devise", "~> 4.9"
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
