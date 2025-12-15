@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Class students" %>
+
+<h1>Class students</h1>
+
+<div id="class_students">
+  <% @class_students.each do |class_student| %>
+    <%= render class_student %>
+    <p>
+      <%= link_to "Show this class student", class_student %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New class student", new_class_student_path %>

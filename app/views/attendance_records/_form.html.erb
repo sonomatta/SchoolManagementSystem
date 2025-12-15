@@ -1,0 +1,36 @@
+<%= form_with(model: attendance_record, local: true) do |f| %>
+  <% if attendance_record.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(attendance_record.errors.count, "error") %> prohibited this attendance record from being saved:</h2>
+      <ul>
+        <% attendance_record.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :student_id, "Student" %><br>
+    <%= f.select :student_id, options_from_collection_for_select(@students, :id, :name, attendance_record.student_id), include_blank: "Choose a student" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :course_id, "Course / Class" %><br>
+    <%= f.select :course_id, options_from_collection_for_select(@courses, :id, :name, attendance_record.course_id), include_blank: "Choose a course" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :date %><br>
+    <%= f.date_field :date %>
+  </div>
+
+  <div class="field">
+    <%= f.label :status %><br>
+    <%= f.select :status, AttendanceRecord.statuses.keys.map { |s| [s.humanize, s] }, include_blank: "Choose status" %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit %>
+  </div>
+<% end %>

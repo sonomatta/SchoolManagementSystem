@@ -1,0 +1,28 @@
+<% content_for :title, "Attendance Records" %>
+
+<h1>Attendance Records</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Student</th>
+      <th>Course</th>
+      <th>Status</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @attendance_records.each do |record| %>
+      <tr>
+        <td><%= record.date %></td>
+        <td><%= record.student.try(:name) %></td>
+        <td><%= record.try(:course).try(:name) || record.course_id %></td>
+        <td><%= record.status %></td>
+        <td><%= link_to "Show", record %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "New Attendance Record", new_attendance_record_path %>

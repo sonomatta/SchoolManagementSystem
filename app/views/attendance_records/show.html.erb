@@ -1,0 +1,26 @@
+<% content_for :title, "Attendance Record" %>
+
+<h1>Attendance Record</h1>
+
+<p>
+  <strong>Date:</strong>
+  <%= @attendance_record.date %>
+</p>
+
+<p>
+  <strong>Student:</strong>
+  <%= @attendance_record.student.try(:name) %>
+</p>
+
+<p>
+  <strong>Course:</strong>
+  <%= @attendance_record.try(:course).try(:name) || @attendance_record.course_id %>
+</p>
+
+<p>
+  <strong>Status:</strong>
+  <%= @attendance_record.status %>
+</p>
+
+<%= link_to "Edit", edit_attendance_record_path(@attendance_record) %> |
+<%= link_to "Back", attendance_records_path %>

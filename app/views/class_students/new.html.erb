@@ -1,0 +1,11 @@
+<% content_for :title, "New class student" %>
+
+<h1>New class student</h1>
+
+<%= render "form", class_student: @class_student %>
+
+<br>
+
+<div>
+  <%= link_to "Back to class students", class_students_path %>
+</div>

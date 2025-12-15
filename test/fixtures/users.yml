@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  nam: MyString
+  age: 1
+  user_role: 1
+
+two:
+  nam: MyString
+  age: 1
+  user_role: 1
